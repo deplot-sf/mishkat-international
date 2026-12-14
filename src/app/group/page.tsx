@@ -198,13 +198,13 @@ export default function GroupPage() {
                     <Compass className="w-5 h-5" />
                   </div>
                   <h3 className="font-serif text-xl text-cream font-medium">
-                    Mishkat Hajj and Umrah
+                    Mishkat Hajj &amp; Umrah
                   </h3>
                   <p className="text-[10px] uppercase tracking-wider text-gold font-sans font-semibold">
-                    Pilgrimage Operations · KSA
+                    India · Hajj &amp; Umrah Travel Agency
                   </p>
                   <p className="text-xs text-cream/70 font-light leading-relaxed">
-                    We organize Hajj and Umrah journeys, helping pilgrims travel to the holy cities with comfort, care, and peace of mind.
+                    We organize Hajj and Umrah group departures from India, helping pilgrims prepare for their journey. Our team works with Mishkat International in Makkah to coordinate accommodation, transport, and on-the-ground support in Saudi Arabia.
                   </p>
                 </motion.div>
               </div>
