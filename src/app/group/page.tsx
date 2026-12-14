@@ -204,7 +204,7 @@ export default function GroupPage() {
                     Pilgrimage Operations · KSA
                   </p>
                   <p className="text-xs text-cream/70 font-light leading-relaxed">
-                    Dedicated Hajj & Umrah visa coordination, Nusuk compliance, group scheduling, and on-ground pilgrim care.
+                    We organize Hajj and Umrah journeys, helping pilgrims travel to the holy cities with comfort, care, and peace of mind.
                   </p>
                 </motion.div>
               </div>
