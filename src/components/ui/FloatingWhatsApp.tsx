@@ -16,19 +16,11 @@ export default function FloatingWhatsApp() {
       return;
     }
 
-    // On the homepage, reveal smoothly as the user enters Section 02 (About Section)
-    const handleScroll = () => {
-      const threshold = window.innerHeight * 1.05;
-      if (window.scrollY >= threshold) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    // On the homepage, hide only during the fullscreen Hero video and reveal as soon as it unlocks
+    setIsVisible(false);
+    const onHeroUnlocked = () => setIsVisible(true);
+    window.addEventListener("mishkat:hero-unlocked", onHeroUnlocked);
+    return () => window.removeEventListener("mishkat:hero-unlocked", onHeroUnlocked);
   }, [pathname]);
 
   const whatsappNumber = SITE_CONFIG.contact.phoneClean.replace(/[^0-9]/g, "");
