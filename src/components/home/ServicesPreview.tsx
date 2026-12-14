@@ -3,8 +3,28 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+  Briefcase,
+  FileCheck2,
+  Building2,
+  Bus,
+  Compass,
+  Crown,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import SpotlightCard from "../ui/SpotlightCard";
+
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  "umrah-packages": Briefcase,
+  "visa-processing": FileCheck2,
+  "hotel-bookings": Building2,
+  transportation: Bus,
+  ziyarat: Compass,
+  "group-vip": Crown,
+};
 
 interface ServiceItem {
   slug: string;
@@ -76,27 +96,45 @@ const SERVICES_DATA: ServiceItem[] = [
 
 // React Bits 2026 Interactive Bento Service Card
 function BentoServiceCard({ service }: { service: ServiceItem }) {
+  const Icon = SERVICE_ICONS[service.slug] || Sparkles;
+
   return (
     <Link href={`/services/${service.slug}`} className="block h-full group">
       <SpotlightCard
-        className="h-full flex flex-col justify-between p-7 sm:p-8 lg:p-9 bg-white/95 backdrop-blur-xl border border-[#C5A46D]/25 rounded-[28px] sm:rounded-[36px] shadow-[0_12px_36px_rgba(23,45,80,0.08)] hover:shadow-[0_24px_56px_rgba(23,45,80,0.14)] transition-all duration-500 ease-out hover:-translate-y-1.5"
-        spotlightColor="rgba(197, 164, 109, 0.14)"
-        borderColor="rgba(197, 164, 109, 0.7)"
+        className="relative h-full flex flex-col justify-between p-7 sm:p-8 lg:p-9 bg-gradient-to-b from-white via-[#FFFDF9] to-[#FBF7EF] backdrop-blur-xl border border-[#C5A46D]/35 rounded-[28px] sm:rounded-[34px] shadow-[0_12px_36px_rgba(23,45,80,0.08)] hover:shadow-[0_24px_56px_rgba(23,45,80,0.14)] transition-all duration-500 ease-out hover:-translate-y-1.5 overflow-hidden"
+        spotlightColor="rgba(197, 164, 109, 0.16)"
+        borderColor="rgba(197, 164, 109, 0.75)"
       >
-        {/* Subtle Ambient Gold Mesh in Card Header */}
-        <div className="absolute top-0 right-0 w-44 h-44 bg-[#C5A46D]/10 rounded-full blur-2xl pointer-events-none group-hover:bg-[#C5A46D]/20 transition-all duration-500" />
+        {/* Subtle Gold Top Accent Hairline */}
+        <div className="absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#C5A46D]/75 to-transparent pointer-events-none" />
 
-        {/* Card Header: Number & Morphing Action Button */}
-        <div>
-          <div className="flex items-center justify-between mb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172D50]/[0.05] border border-[#172D50]/10">
-              <span className="font-mono text-xs font-semibold text-[#9A7B3E] tracking-widest">
-                {service.num}
-              </span>
-              <span className="w-1 h-1 rounded-full bg-[#C5A46D]" />
-              <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#172D50]/65">
-                SERVICE
-              </span>
+        {/* Subtle Ambient Gold Mesh in Card Header */}
+        <div className="absolute -top-6 -right-6 w-44 h-44 bg-[#C5A46D]/10 rounded-full blur-2xl pointer-events-none group-hover:bg-[#C5A46D]/20 transition-all duration-500" />
+
+        {/* Delicate Editorial Numeral Watermark */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-4 right-7 font-serif text-7xl sm:text-8xl leading-none text-[#C5A46D]/[0.11] select-none pointer-events-none transition-transform duration-500 group-hover:scale-105 group-hover:text-[#C5A46D]/[0.18]"
+        >
+          {service.num}
+        </span>
+
+        {/* Card Header: Icon, Number & Morphing Action Button */}
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F1E6] border border-[#C5A46D]/40 text-[#9A7B3E] flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#172D50] group-hover:text-[#E8C987] group-hover:border-[#172D50] transition-colors duration-300">
+                <Icon className="w-4 h-4 stroke-[1.8]" />
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172D50]/[0.05] border border-[#172D50]/10">
+                <span className="font-mono text-xs font-semibold text-[#9A7B3E] tracking-widest">
+                  {service.num}
+                </span>
+                <span className="w-1 h-1 rounded-full bg-[#C5A46D]" />
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#172D50]/65">
+                  SERVICE
+                </span>
+              </div>
             </div>
 
             {/* Interactive Morphing Arrow Button */}
@@ -130,7 +168,7 @@ function BentoServiceCard({ service }: { service: ServiceItem }) {
         </div>
 
         {/* Bottom Feature Pill Tags */}
-        <div className="flex flex-wrap gap-2 pt-4 border-t border-[#172D50]/10 shrink-0">
+        <div className="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-[#172D50]/10 shrink-0">
           {service.tags.map((tag) => (
             <span
               key={tag}
