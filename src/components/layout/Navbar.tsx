@@ -210,7 +210,7 @@ export default function Navbar() {
               showArrow
               className="hidden sm:inline-flex"
             >
-              Become a Partner
+              B2B Booking
             </Button>
 
             {/* Mobile Hamburger Toggle */}
