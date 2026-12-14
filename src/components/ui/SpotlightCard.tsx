@@ -18,8 +18,8 @@ interface SpotlightCardProps {
 export default function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(197, 164, 109, 0.14)",
-  borderColor = "rgba(197, 164, 109, 0.35)",
+  spotlightColor = "rgba(197, 164, 109, 0.30)",
+  borderColor = "rgba(197, 164, 109, 0.90)",
   onClick,
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -55,19 +55,41 @@ export default function SpotlightCard({
         className
       )}
     >
-      {/* Mouse-tracking Spotlight Radial Gradient */}
+      {/* Mouse-tracking Spotlight Radial Glow (rich visible gold + soft core) */}
       <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
         style={{
           opacity,
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
+          background: `radial-gradient(520px circle at ${position.x}px ${position.y}px, ${spotlightColor} 0%, rgba(232, 201, 135, 0.14) 28%, transparent 65%)`,
         }}
       />
-      {/* Hover Border Highlight */}
+
+      {/* Focused Cursor Specular Highlight */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-3xl border transition-opacity duration-300 z-20"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200 z-10"
         style={{
           opacity,
+          background: `radial-gradient(180px circle at ${position.x}px ${position.y}px, rgba(255, 250, 235, 0.55) 0%, transparent 70%)`,
+          mixBlendMode: "soft-light",
+        }}
+      />
+
+      {/* Cursor-following Glowing Border Ring (matches card border radius) */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[inherit] border-2 transition-opacity duration-300 z-20"
+        style={{
+          opacity,
+          borderColor,
+          WebkitMaskImage: `radial-gradient(300px circle at ${position.x}px ${position.y}px, #000 0%, rgba(0,0,0,0.45) 45%, transparent 80%)`,
+          maskImage: `radial-gradient(300px circle at ${position.x}px ${position.y}px, #000 0%, rgba(0,0,0,0.45) 45%, transparent 80%)`,
+        }}
+      />
+
+      {/* Subtle Full Border Accent on Hover */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[inherit] border transition-opacity duration-300 z-20"
+        style={{
+          opacity: opacity * 0.45,
           borderColor,
         }}
       />
@@ -75,3 +97,4 @@ export default function SpotlightCard({
     </div>
   );
 }
+

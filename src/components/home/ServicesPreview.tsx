@@ -102,8 +102,8 @@ function BentoServiceCard({ service }: { service: ServiceItem }) {
     <Link href={`/services/${service.slug}`} className="block h-full group">
       <SpotlightCard
         className="relative h-full flex flex-col justify-between p-7 sm:p-8 lg:p-9 bg-gradient-to-b from-white via-[#FFFDF9] to-[#FBF7EF] backdrop-blur-xl border border-[#C5A46D]/35 rounded-[28px] sm:rounded-[34px] shadow-[0_12px_36px_rgba(23,45,80,0.08)] hover:shadow-[0_24px_56px_rgba(23,45,80,0.14)] transition-all duration-500 ease-out hover:-translate-y-1.5 overflow-hidden"
-        spotlightColor="rgba(197, 164, 109, 0.16)"
-        borderColor="rgba(197, 164, 109, 0.75)"
+        spotlightColor="rgba(197, 164, 109, 0.34)"
+        borderColor="rgba(197, 164, 109, 0.95)"
       >
         {/* Subtle Gold Top Accent Hairline */}
         <div className="absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#C5A46D]/75 to-transparent pointer-events-none" />
