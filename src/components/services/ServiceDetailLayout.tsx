@@ -23,7 +23,7 @@ export default function ServiceDetailLayout({ service }: ServiceDetailLayoutProp
   const isVIP = service.slug === "group-vip";
 
   return (
-    <div className="bg-cream min-h-screen text-navy pt-24 sm:pt-28">
+    <div className="bg-cream min-h-screen text-navy pt-[68px] sm:pt-[70px]">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-28 bg-navy-950 text-cream overflow-hidden">
         <div className="absolute inset-0 z-0">
