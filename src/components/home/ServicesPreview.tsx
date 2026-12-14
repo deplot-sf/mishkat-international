@@ -153,7 +153,7 @@ export default function ServicesPreview() {
 
   return (
     <section
-      className="py-24 sm:py-32 lg:py-40 bg-[#F7F1E6]/95 backdrop-blur-md text-[#172D50] relative"
+      className="pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-16 lg:pb-28 bg-[#F7F1E6]/95 backdrop-blur-md text-[#172D50] relative"
       id="services-preview-section"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
