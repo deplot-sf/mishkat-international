@@ -32,9 +32,9 @@ export default function DestinationDetailLayout({
             fill
             priority
             sizes="100vw"
-            className="object-cover brightness-50 contrast-105"
+            className="object-cover brightness-95 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-navy-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/70 via-navy-950/30 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,11 +49,8 @@ export default function DestinationDetailLayout({
 
             <div className="max-w-4xl space-y-4">
               <div className="flex items-center gap-3">
-                <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-gold font-semibold">
+                <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-gold font-semibold drop-shadow-sm">
                   {destination.tagline}
-                </span>
-                <span className="text-cream/40 font-serif text-lg">
-                  {destination.arabicName}
                 </span>
               </div>
 
