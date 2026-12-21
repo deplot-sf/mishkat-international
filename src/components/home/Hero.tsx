@@ -47,7 +47,6 @@ interface HeroProps {
 export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
   const [loaderVisible, setLoaderVisible] = useState(true);
   const [loaderFading, setLoaderFading] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMobileView, setIsMobileView] = useState(false);
@@ -135,7 +134,6 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
     const revealHero = () => {
       if (cancelled || revealed) return;
       revealed = true;
-      setLoadProgress(100);
       setLoaderFading(true);
       readyRef.current = true;
 
@@ -151,10 +149,6 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
         }
       }, 350);
     };
-
-    const progressTimer = window.setInterval(() => {
-      setLoadProgress((prev) => (prev < 88 ? prev + 12 : prev));
-    }, 120);
 
     const maxWaitTimer = window.setTimeout(revealHero, 1500);
 
@@ -232,7 +226,6 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
 
     return () => {
       cancelled = true;
-      window.clearInterval(progressTimer);
       window.clearTimeout(maxWaitTimer);
       if (vid) {
         vid.removeEventListener("loadeddata", onReady);
@@ -420,12 +413,14 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
           style={{ backgroundColor: "#FAF7F2" }}
           aria-live="polite"
         >
-          <div className="relative z-10 flex flex-col items-center gap-5 px-6 text-center">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 animate-[logoReveal_0.9s_ease-out_forwards]">
+          <div className="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 animate-pulse">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/mishkat-arch-emblem.png"
                 alt="Mishkat International Emblem"
+                loading="eager"
+                decoding="sync"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -438,34 +433,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
                 International
               </span>
             </div>
-
-            <div className="w-44 sm:w-56 h-[1.5px] bg-[#172D50]/12 overflow-hidden relative rounded-full mt-1">
-              <div
-                className="h-full transition-all duration-150 ease-out"
-                style={{
-                  width: `${loadProgress}%`,
-                  backgroundColor: "#C5A46D",
-                }}
-              />
-            </div>
-
-            <span className="text-[11px] font-sans tracking-[0.24em] tabular-nums text-[#9A7B3E]">
-              {loadProgress}%
-            </span>
           </div>
-
-          <style jsx>{`
-            @keyframes logoReveal {
-              0% {
-                opacity: 0;
-                transform: scale(0.94);
-              }
-              100% {
-                opacity: 1;
-                transform: scale(1);
-              }
-            }
-          `}</style>
         </div>
       )}
 
