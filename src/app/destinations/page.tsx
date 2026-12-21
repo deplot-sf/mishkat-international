@@ -38,14 +38,14 @@ export default function DestinationsPage() {
         <section className="relative py-24 sm:py-36 bg-navy-950 text-cream overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/dest-makkah-kaaba.jpg"
-              alt="Two Holy Cities Sanctuary"
+              src="/images/Makkah Grand Mosque at Dusk.png"
+              alt="Makkah Grand Mosque Sanctuary at Dusk"
               fill
               priority
               sizes="100vw"
-              className="object-cover brightness-50 contrast-105"
+              className="object-cover object-center brightness-90 contrast-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-navy-950/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/75 via-navy-950/35 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 lg:px-8">
