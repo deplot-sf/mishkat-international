@@ -162,9 +162,30 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
       if (vid) {
         try {
           vid.currentTime = 0;
+          // Prime hardware decoder on Safari/Chrome so currentTime scrubbing always renders frames
+          const p = vid.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              vid.pause();
+              try {
+                vid.currentTime = currentProgressRef.current * (vid.duration || 0);
+              } catch {}
+            }).catch(() => {});
+          }
         } catch {}
       }
       revealHero();
+    };
+
+    // Catch up immediately if a seek finished while the user kept scrolling
+    const onSeeked = () => {
+      if (!vid || !vid.duration || Number.isNaN(vid.duration)) return;
+      const targetTime = currentProgressRef.current * vid.duration;
+      if (Math.abs(vid.currentTime - targetTime) > 0.04) {
+        try {
+          vid.currentTime = targetTime;
+        } catch {}
+      }
     };
 
     const onError = () => {
@@ -176,6 +197,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
     if (vid) {
       vid.addEventListener("loadeddata", onReady, { once: true });
       vid.addEventListener("canplay", onReady, { once: true });
+      vid.addEventListener("seeked", onSeeked);
       vid.addEventListener("error", onError, { once: true });
       vid.src = sourceUrl;
       vid.load();
@@ -189,7 +211,6 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
           blobUrlRef.current = url;
           const currentVid = videoRef.current;
           if (!currentVid) return;
-          const savedProgress = currentProgressRef.current;
           currentVid.src = url;
           currentVid.load();
           currentVid.addEventListener(
@@ -197,7 +218,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
             () => {
               if (currentVid.duration && !Number.isNaN(currentVid.duration)) {
                 try {
-                  currentVid.currentTime = savedProgress * currentVid.duration;
+                  currentVid.currentTime = currentProgressRef.current * currentVid.duration;
                 } catch {}
               }
             },
@@ -216,6 +237,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
       if (vid) {
         vid.removeEventListener("loadeddata", onReady);
         vid.removeEventListener("canplay", onReady);
+        vid.removeEventListener("seeked", onSeeked);
         vid.removeEventListener("error", onError);
       }
       if (blobUrlRef.current) {
