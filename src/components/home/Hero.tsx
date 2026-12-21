@@ -6,7 +6,7 @@ import gsap from "gsap";
 /* ============================================================================
  * 1. ASSETS & CONFIG — Edit videos, captions, timing & colors here
  * ========================================================================== */
-const VIDEO_DESKTOP = "/videos/pc-all-in-one.mp4?v=10";
+const VIDEO_DESKTOP = "/videos/pc-all-in-one.mp4?v=11";
 const VIDEO_MOBILE = "/videos/mobile-all-in-one.mp4?v=2";
 const POSTER_DESKTOP = "/videos/pc-all-in-one-poster.jpg";
 const POSTER_MOBILE = "/videos/mobile-all-in-one-poster.jpg";
@@ -256,7 +256,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
       const diff = target - current;
 
       if (Math.abs(diff) > 0.0003) {
-        const next = current + diff * 0.085;
+        const next = current + diff * 0.16;
         currentProgressRef.current = next;
 
         const vid = videoRef.current;
@@ -268,9 +268,12 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
           (blobUrlRef.current || !vid.seeking)
         ) {
           if (!vid.paused) vid.pause();
-          try {
-            vid.currentTime = next * vid.duration;
-          } catch {}
+          const targetTime = next * vid.duration;
+          if (Math.abs(targetTime - vid.currentTime) >= 0.025) {
+            try {
+              vid.currentTime = targetTime;
+            } catch {}
+          }
         }
 
         const nextChapter =
@@ -344,7 +347,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
       e.stopPropagation();
       const lenis = (window as any).__lenis;
       if (lenis && typeof lenis.stop === "function") lenis.stop();
-      applyScrollScrub(targetProgressRef.current + e.deltaY / 950);
+      applyScrollScrub(targetProgressRef.current + e.deltaY / 900);
     };
 
     const onTouchStart = (e: TouchEvent) => {
@@ -356,7 +359,7 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
     const onTouchMove = (e: TouchEvent) => {
       if (!isHeroAtTop() || !readyRef.current) return;
       const dy = touchStartY - e.touches[0].clientY;
-      applyScrollScrub(touchStartProgress + dy / 1300);
+      applyScrollScrub(touchStartProgress + dy / 850);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
