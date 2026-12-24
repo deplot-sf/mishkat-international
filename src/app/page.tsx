@@ -55,13 +55,21 @@ export default function HomePage() {
           {/* Static Background Image with scroll-animated black overlay */}
           <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-none -z-10">
             <Image
-              src="/images/makkah-kaaba-arch-night.jpg"
+              src="/images/makkah-kaaba-arch-night.jpg?v=2"
               alt="Makkah Holy Kaaba and Minarets Framed by Marble Arch at Night"
               fill
               priority
               unoptimized
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-center brightness-95 contrast-105"
+            />
+            {/* Subtle radial & vertical depth vignette so foreground cards pop cleanly */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle at center, rgba(6,13,26,0.12) 0%, rgba(6,13,26,0.48) 100%)",
+              }}
             />
             {/* Animated Black Overlay: 0% during Pillars, animatedly darkens to ~82% as ServicesPreview enters */}
             <motion.div
