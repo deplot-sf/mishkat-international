@@ -489,37 +489,6 @@ export default function Hero({ onComplete, isUnlocked = false }: HeroProps) {
           </div>
         </div>
       </div>
-
-      {/* Minimal Light Top Bar (Wordmark left, Skip + 01 / 03 right) */}
-      <div
-        className={`absolute top-4 left-4 right-4 md:top-6 md:left-[5vw] md:right-[5vw] z-30 flex items-center justify-between gap-2 pointer-events-none transition-opacity duration-300 ${
-          exiting ? "opacity-0" : "opacity-100"
-        }`}
-      >
-        <span className="font-serif text-xs sm:text-base tracking-[0.18em] sm:tracking-[0.26em] uppercase font-medium whitespace-nowrap px-3 py-1 rounded-full bg-[#FAF7F2]/85 backdrop-blur-sm border border-[#C5A46D]/35 text-[#172D50]">
-          Mishkat International
-        </span>
-
-        <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto shrink-0">
-          <button
-            type="button"
-            onClick={goToAboutSection}
-            aria-label="Skip intro video"
-            className="px-3.5 py-1.5 text-[10px] font-sans uppercase tracking-[0.22em] rounded-full bg-[#FAF7F2]/85 backdrop-blur-sm border border-[#C5A46D]/40 text-[#172D50] hover:border-[#9A7B3E] hover:text-[#9A7B3E] transition-colors font-semibold"
-          >
-            Skip
-          </button>
-
-          <div
-            className="text-xs font-sans tracking-[0.24em] tabular-nums px-3 py-1.5 rounded-full bg-[#FAF7F2]/85 backdrop-blur-sm border border-[#C5A46D]/35 text-[#172D50]"
-            aria-live="polite"
-          >
-            <span className="text-[#9A7B3E] font-semibold">{activeChapter.id}</span>
-            <span className="opacity-40 mx-1">/</span>
-            <span className="opacity-70">0{CHAPTERS.length}</span>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
