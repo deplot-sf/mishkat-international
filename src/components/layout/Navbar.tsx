@@ -14,18 +14,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [heroActiveOnHome, setHeroActiveOnHome] = useState(true);
-
-  useEffect(() => {
-    if (pathname !== "/") {
-      setHeroActiveOnHome(false);
-      return;
-    }
-    setHeroActiveOnHome(true);
-    const onHeroUnlocked = () => setHeroActiveOnHome(false);
-    window.addEventListener("mishkat:hero-unlocked", onHeroUnlocked);
-    return () => window.removeEventListener("mishkat:hero-unlocked", onHeroUnlocked);
-  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,11 +34,6 @@ export default function Navbar() {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
   }, [pathname]);
-
-  // Hide navbar while the fullscreen Hero is active on "/"
-  if (pathname === "/" && heroActiveOnHome) {
-    return null;
-  }
 
   return (
     <>
