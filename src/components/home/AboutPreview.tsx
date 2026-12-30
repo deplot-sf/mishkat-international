@@ -12,7 +12,8 @@ export default function AboutPreview() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full min-h-[100dvh] lg:h-screen lg:min-h-[680px] max-h-[1080px] flex items-center overflow-hidden bg-[#FAF6F0] pt-28 sm:pt-32 lg:pt-28 pb-12"
+      dir="ltr"
+      className="relative w-full min-h-[100dvh] lg:h-screen lg:min-h-[680px] max-h-[1080px] flex items-center overflow-hidden bg-[#FAF6F0] pt-28 sm:pt-32 lg:pt-28 pb-12 text-left"
     >
       {/* High-Resolution 2.5K Panoramic Makkah Clock Tower Photograph */}
       <div className="absolute inset-0 z-0">
@@ -30,8 +31,8 @@ export default function AboutPreview() {
       </div>
 
       {/* Content Container positioned over the open sky on the left */}
-      <div className="relative z-10 max-w-content mx-auto px-6 sm:px-10 lg:px-16 w-full">
-        <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-5 lg:space-y-6">
+      <div className="relative z-10 max-w-content mx-auto px-6 sm:px-10 lg:px-16 w-full" dir="ltr">
+        <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-5 lg:space-y-6 text-left">
           
           {/* Top Label: Gold bar + COMPANY INTRODUCTION (Revealing Animation) */}
           <div className="overflow-hidden">
