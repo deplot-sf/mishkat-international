@@ -8,6 +8,7 @@ import { ChevronDown, Menu, X, ArrowUpRight, ArrowRight } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import Button from "../ui/Button";
+import ArabicTranslateButton from "../ui/ArabicTranslateButton";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -184,8 +185,10 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Action Button & Mobile Trigger */}
-          <div className="flex items-center gap-4">
+          {/* Right Action Button, Arabic Toggle & Mobile Trigger */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <ArabicTranslateButton />
+
             <Button
               href="/contact"
               variant="gold"

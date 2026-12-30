@@ -88,6 +88,21 @@ html.lenis, html.lenis body {
   border-color: rgba(23, 45, 80, 0.12);
 }
 
+/* Hide default Google Translate top banner & tooltips while keeping translation active */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0px !important;
+}
+
 .bg-pattern-arch {
   background-image: radial-gradient(rgba(197, 164, 109, 0.08) 1px, transparent 0);
   background-size: 24px 24px;
