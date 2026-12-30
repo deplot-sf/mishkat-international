@@ -55,8 +55,8 @@ export default function HomePage() {
           {/* Static Background Image with scroll-animated black overlay */}
           <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-none -z-10">
             <Image
-              src="/images/makkah-kaaba-arch-night.jpg?v=2"
-              alt="Makkah Holy Kaaba and Minarets Framed by Marble Arch at Night"
+              src="/images/makkah-kaaba-arch-night.jpg?v=3"
+              alt="Makkah Holy Kaaba and Minarets at Night"
               fill
               priority
               unoptimized
@@ -97,8 +97,8 @@ export default function HomePage() {
           {/* Static Background Image with black overlay */}
           <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-none -z-10">
             <Image
-              src="/images/madinah-nabawi-greendome.jpg"
-              alt="Madinah Masjid an-Nabawi Umbrellas with Green Dome and Minarets"
+              src="/images/madinah-nabawi-greendome.jpg?v=3"
+              alt="Madinah Masjid an-Nabawi Green Dome and Minarets"
               fill
               priority
               unoptimized
